@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moham - Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Moham</h1>
+    <p>Web Development Student</p>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#hobbies">Hobbies</a>
+      <a href="#education">Education</a>
+      <a href="#js-tasks">JS Tasks</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="about" class="card intro">
+      <img src="profile.svg" alt="Portrait illustration of Moham" width="160" />
+      <div>
+        <h2>About Me</h2>
+        <p>Hello! I am Moham, a student learning web development. I enjoy building simple, useful web pages with HTML, CSS, and JavaScript.</p>
+      </div>
+    </section>
+
+    <section id="hobbies" class="card">
+      <h2>Hobbies</h2>
+      <ul>
+        <li>Coding and building small projects</li>
+        <li>Reading books</li>
+        <li>Playing cricket</li>
+        <li>Photography</li>
+      </ul>
+    </section>
+
+    <section id="education" class="card">
+      <h2>Education</h2>
+      <table>
+        <thead>
+          <tr><th>Degree</th><th>Institute</th><th>Year</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Matriculation</td><td>City High School</td><td>2020</td></tr>
+          <tr><td>Intermediate (ICS)</td><td>City College</td><td>2022</td></tr>
+          <tr><td>BS Computer Science</td><td>City University</td><td>2022 - Present</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="js-tasks" class="card">
+      <h2>JavaScript Practicals</h2>
+      <p class="muted">Questions 7-10 are built directly into this portfolio page.</p>
+
+      <div class="js-grid">
+        <article class="tool">
+          <h3>Q7: Variables &amp; Data Types</h3>
+          <ul id="dataTypes"></ul>
+        </article>
+
+        <article class="tool">
+          <h3>Q8: Calculator</h3>
+          <form id="calcForm">
+            <input id="num1" type="number" step="any" placeholder="First number" />
+            <select id="operator" aria-label="Operation">
+              <option value="+">+</option>
+              <option value="-">-</option>
+              <option value="*">*</option>
+              <option value="/">/</option>
+              <option value="%">%</option>
+            </select>
+            <input id="num2" type="number" step="any" placeholder="Second number" />
+            <button type="submit">Calculate</button>
+          </form>
+          <p id="calcResult" class="result" role="status"></p>
+        </article>
+
+        <article class="tool">
+          <h3>Q9: Grades &amp; Multiplication Table</h3>
+          <form id="gradeForm" class="inline">
+            <input id="marks" type="number" placeholder="Marks (0-100)" />
+            <button type="submit">Check Grade</button>
+          </form>
+          <p id="gradeResult" class="result" role="status"></p>
+          <form id="tableForm" class="inline">
+            <input id="tableNumber" type="number" placeholder="Table number" />
+            <button type="submit">Show Table</button>
+          </form>
+          <ul id="tableResult" class="result"></ul>
+        </article>
+
+        <article class="tool">
+          <h3>Q10: To-Do List</h3>
+          <form id="todoForm" class="inline">
+            <input id="todoInput" type="text" placeholder="Add a task..." />
+            <button type="submit">Add</button>
+          </form>
+          <p id="todoError" class="error" role="alert"></p>
+          <ul id="todoList" class="todo-list"></ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>&copy; 2026 Moham - Portfolio</footer>
+  <script src="script.js"></script>
+</body>
+</html>

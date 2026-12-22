@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q3 - Student Registration</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <form id="registrationForm" class="card" novalidate>
+    <h1>Student Registration</h1>
+
+    <label for="fullName">Full Name</label>
+    <input id="fullName" type="text" placeholder="Enter your name" />
+
+    <label for="email">Email</label>
+    <input id="email" type="email" placeholder="you@example.com" />
+
+    <label for="password">Password</label>
+    <input id="password" type="password" placeholder="At least 6 characters" />
+
+    <fieldset>
+      <legend>Gender</legend>
+      <label class="option"><input type="radio" name="gender" value="Male" /> Male</label>
+      <label class="option"><input type="radio" name="gender" value="Female" /> Female</label>
+      <label class="option"><input type="radio" name="gender" value="Other" /> Other</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Skills</legend>
+      <label class="option"><input type="checkbox" name="skills" value="HTML" /> HTML</label>
+      <label class="option"><input type="checkbox" name="skills" value="CSS" /> CSS</label>
+      <label class="option"><input type="checkbox" name="skills" value="JavaScript" /> JavaScript</label>
+      <label class="option"><input type="checkbox" name="skills" value="React" /> React</label>
+    </fieldset>
+
+    <button type="submit">Register</button>
+    <p id="message" role="status"></p>
+  </form>
+
+  <script src="script.js"></script>
+</body>
+</html>

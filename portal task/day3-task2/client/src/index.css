@@ -1,0 +1,32 @@
+body {
+  font-family: system-ui, sans-serif;
+  max-width: 520px;
+  margin: 40px auto;
+  padding: 0 16px;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+}
+
+input,
+button {
+  padding: 8px 10px;
+}
+
+input {
+  flex: 1;
+}
+
+.error {
+  color: #c00;
+}
+
+.muted {
+  color: #666;
+}
+
+ul {
+  padding-left: 18px;
+}
