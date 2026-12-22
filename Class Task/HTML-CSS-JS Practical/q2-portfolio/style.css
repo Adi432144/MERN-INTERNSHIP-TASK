@@ -39,14 +39,50 @@ main { max-width: 900px; margin: 24px auto; padding: 0 16px; display: grid; gap:
 
 .card h2 { margin-top: 0; color: #1e3a8a; }
 
-.intro { display: flex; gap: 20px; align-items: center; }
-.intro img { border-radius: 10px; border: 2px solid #dbeafe; }
+.intro { display: flex; gap: 20px; align-items: flex-start; }
+.intro img { border-radius: 10px; border: 2px solid #dbeafe; flex: none; }
+.intro p { margin-top: 0; }
+
+.contact {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: grid;
+  gap: 4px;
+  font-size: 0.9rem;
+}
+.contact a { color: #2563eb; text-decoration: none; word-break: break-word; }
+.contact a:hover { text-decoration: underline; }
+
+.entry { margin-bottom: 16px; }
+.entry:last-child { margin-bottom: 0; }
+.entry-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.entry h3 { margin: 0; font-size: 1.05rem; color: #1e3a8a; }
+.entry .meta { color: #64748b; font-size: 0.85rem; font-weight: bold; }
+.entry ul { margin: 8px 0 0; padding-left: 20px; }
+.entry li { margin-bottom: 4px; }
+
+.skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.skill-group {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.skill-group h3 { margin: 0 0 4px; font-size: 0.95rem; color: #1e3a8a; }
+.skill-group p { margin: 0; font-size: 0.9rem; }
 
 table { width: 100%; border-collapse: collapse; }
 th, td { text-align: left; padding: 8px; border-bottom: 1px solid #e2e8f0; }
 th { background: #eff6ff; }
 
-.muted { color: #64748b; }
+.muted { color: #64748b; font-weight: normal; }
 
 .js-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 
@@ -95,5 +131,7 @@ footer { text-align: center; padding: 16px; color: #64748b; }
 
 @media (max-width: 700px) {
   .js-grid { grid-template-columns: 1fr; }
-  .intro { flex-direction: column; text-align: center; }
+  .skills-grid { grid-template-columns: 1fr; }
+  .intro { flex-direction: column; align-items: center; text-align: center; }
+  .contact { justify-items: center; }
 }
