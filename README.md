@@ -34,6 +34,17 @@ A collection of internship tasks covering MERN stack development (MongoDB, Expre
 | **Day 3 - Task 1** | JWT Auth Middleware Guard | Register/login with bcrypt, JWT stored in an httpOnly cookie, protected Express routes, React `AuthContext`, automated server and client tests |
 | **Day 3 - Task 2** | Context State & Hook Sync | `useTasks` hook using `useEffect` + Axios through the Vite proxy, loading/error/retry states, input validation, automated server and client tests |
 
+### Screenshots
+
+| Task | Screenshot |
+| ---- | ---------- |
+| Day 1 - Task 1 | <img src="portal%20task/day1-task1/screenshot.png" width="420" alt="Day 1 Task 1 screenshot" /> |
+| Day 1 - Task 2 | <img src="portal%20task/day1-task2/screenshot.png" width="420" alt="Day 1 Task 2 screenshot" /> |
+| Day 2 - Task 1 | <img src="portal%20task/day2-task1/screenshot.png" width="420" alt="Day 2 Task 1 screenshot" /> |
+| Day 2 - Task 2 | <img src="portal%20task/day2-task2/screenshot.png" width="420" alt="Day 2 Task 2 screenshot" /> |
+| Day 3 - Task 1 | <img src="portal%20task/day3-task1/screenshot.png" width="420" alt="Day 3 Task 1 screenshot" /> |
+| Day 3 - Task 2 | <img src="portal%20task/day3-task2/screenshot.png" width="420" alt="Day 3 Task 2 screenshot" /> |
+
 ### Tech Stack
 
 - **Backend:** Node.js, Express, MongoDB, Mongoose, JWT (`jsonwebtoken`), `bcryptjs`, `cookie-parser`, `dotenv`
