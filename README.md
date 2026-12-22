@@ -34,6 +34,81 @@ A collection of internship tasks covering MERN stack development (MongoDB, Expre
 | **Day 3 - Task 1** | JWT Auth Middleware Guard | Register/login with bcrypt, JWT stored in an httpOnly cookie, protected Express routes, React `AuthContext`, automated server and client tests |
 | **Day 3 - Task 2** | Context State & Hook Sync | `useTasks` hook using `useEffect` + Axios through the Vite proxy, loading/error/retry states, input validation, automated server and client tests |
 
+### Task Descriptions
+
+#### Day 1 - Task 1: Full MERN Project Init
+
+- **Level:** 1
+- **Folder:** `portal task/day1-task1`
+- **About:** Create sibling `client/` and `server/` projects, configure `concurrently`, and wire baseline environmental proxies. Publish the code with a README explaining how to run it.
+- **Implemented:**
+  - React + Vite client in `client/` and Express server in `server/`
+  - Root `npm run dev` starts both apps together using `concurrently`
+  - Vite dev server proxies `/api` requests to the Express server using `VITE_API_PROXY` from `client/.env`
+  - Health endpoint `GET /api/health`; the client fetches it through the proxy and displays the API status
+  - `.env.example`, `.gitignore`, and README with setup and run instructions
+
+#### Day 1 - Task 2: Express Server Architecture
+
+- **Level:** 1
+- **Folder:** `portal task/day1-task2`
+- **About:** Craft Express.js core routes, validation middleware, and global server-side error handlers. Publish the code with a README explaining how to run it.
+- **Implemented:**
+  - Express routes: `GET /api/health`, `GET /api/items`, `GET /api/items/:id`, `POST /api/items`
+  - Validation middleware (`middleware/validate.js`) checks that `title` is a non-empty string and returns a clear `400` error
+  - Global 404 handler and error handler for validation errors and invalid JSON bodies
+  - README with endpoint table and `curl` example
+
+#### Day 2 - Task 1: Schemas Design Mongoose
+
+- **Level:** 2
+- **Folder:** `portal task/day2-task1`
+- **About:** Establish structured collections, validation, and virtuals in MongoDB data models. Check the input and show a clear message when it is wrong. Keep a README.
+- **Implemented:**
+  - `User` model: `name`, `email`, `password` with required, minlength, regex, and unique validation, plus virtual `initials`
+  - `Task` model: `title`, `description`, `status` enum, `dueDate`, and `owner` reference with validation, plus virtuals `isDone` and `isOverdue`
+  - `GET/POST /api/users` and `GET/POST /api/tasks` routes (task list populates owner details)
+  - Global error handler turns Mongoose validation errors into clear `400` messages and duplicate email into `409`
+  - README with model details, endpoints, and examples
+
+#### Day 2 - Task 2: React Dashboard Modular Views
+
+- **Level:** 2
+- **Folder:** `portal task/day2-task2`
+- **About:** Draft a modular UI passing state down through functional components with Tailwind styling. Check the input and show a clear message when it is wrong. Keep a README.
+- **Implemented:**
+  - `App` owns task and filter state and passes props down to `TaskForm`, `TaskList`, and `TaskItem`
+  - `TaskForm` validates required title and minimum length with clear inline error messages
+  - Add, complete (checkbox with strikethrough), delete, filter (All/Active/Done), and task counter
+  - Tailwind CSS styling via `@tailwindcss/vite`
+  - README with component overview and run steps
+
+#### Day 3 - Task 1: JWT Auth Middleware Guard
+
+- **Level:** 3
+- **Folder:** `portal task/day3-task1`
+- **About:** Store user session state in React Context and protect Express API routes via JWT cookie headers. Add automated tests for the main cases. Keep a README and input checks.
+- **Implemented:**
+  - Express + Mongoose auth API: register, login, logout, `/api/auth/me`, and protected `/api/protected`
+  - Passwords hashed with `bcryptjs`; JWT signed with `jsonwebtoken` and stored in an httpOnly cookie (`sameSite=lax`, 7 days)
+  - `auth` middleware returns `401` for missing or invalid tokens
+  - React `AuthContext` restores session via `/api/auth/me` and exposes `login`, `register`, `logout`; `AuthForm` handles validation and errors
+  - Automated tests: 5 server integration tests (Node test runner + `mongodb-memory-server`) and 5 client tests (Vitest + Testing Library)
+  - README with API table, run/test steps, and environment variables
+
+#### Day 3 - Task 2: Context State & Hook Sync
+
+- **Level:** 3
+- **Folder:** `portal task/day3-task2`
+- **About:** Connect frontend hooks (`useEffect`/Axios) to proxy calls, handling clean loaders and errors. Add automated tests for the main cases. Keep a README and input checks.
+- **Implemented:**
+  - `useTasks` hook loads tasks with `useEffect` + Axios (`GET /api/tasks`) and exposes `tasks`, `loading`, `error`, `reload`, `addTask`
+  - Vite proxy forwards `/api` to the Express API; `TaskForm` validates input and shows server errors
+  - UI shows a loader, error state with Retry button, empty state, and task list
+  - Minimal Express API with in-memory tasks and validation on `POST /api/tasks`
+  - Automated tests: server API test (Node test runner) and 5 client tests (Vitest + Testing Library)
+  - README with API table, run/test steps, and environment variables
+
 ### Screenshots
 
 | Task | Screenshot |
