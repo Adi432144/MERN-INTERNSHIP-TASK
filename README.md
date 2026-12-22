@@ -185,6 +185,21 @@ Located in `Class Task/HTML-CSS-JS Practical/`. All 10 questions are implemented
 
 Questions 7-10 are built directly inside the portfolio page. All pages are self-contained with local SVG images and no external libraries.
 
+### Assignment Screenshots
+
+| Question | Screenshot |
+| -------- | ---------- |
+| Q1 - Basic Webpage | <img src="Class%20Task/HTML-CSS-JS%20Practical/q1-basic-webpage/screenshot.png" width="420" alt="Q1 Basic Webpage screenshot" /> |
+| Q2 - Portfolio | <img src="Class%20Task/HTML-CSS-JS%20Practical/q2-portfolio/screenshot.png" width="420" alt="Q2 Portfolio screenshot" /> |
+| Q3 - Student Registration | <img src="Class%20Task/HTML-CSS-JS%20Practical/q3-student-registration/screenshot.png" width="420" alt="Q3 Student Registration screenshot" /> |
+| Q4 - CSS Selectors | <img src="Class%20Task/HTML-CSS-JS%20Practical/q4-css-selectors/screenshot.png" width="420" alt="Q4 CSS Selectors screenshot" /> |
+| Q5 - Navbar Hover | <img src="Class%20Task/HTML-CSS-JS%20Practical/q5-navbar-hover/screenshot.png" width="420" alt="Q5 Navbar Hover screenshot" /> |
+| Q6 - Responsive Cards | <img src="Class%20Task/HTML-CSS-JS%20Practical/q6-responsive-cards/screenshot.png" width="420" alt="Q6 Responsive Cards screenshot" /> |
+| Q7 - Variables & Data Types | <img src="Class%20Task/HTML-CSS-JS%20Practical/q2-portfolio/q7-screenshot.png" width="420" alt="Q7 Data Types screenshot" /> |
+| Q8 - Calculator | <img src="Class%20Task/HTML-CSS-JS%20Practical/q2-portfolio/q8-screenshot.png" width="420" alt="Q8 Calculator screenshot" /> |
+| Q9 - Grades & Tables | <img src="Class%20Task/HTML-CSS-JS%20Practical/q2-portfolio/q9-screenshot.png" width="420" alt="Q9 Grades and Tables screenshot" /> |
+| Q10 - To-Do List | <img src="Class%20Task/HTML-CSS-JS%20Practical/q2-portfolio/q10-screenshot.png" width="420" alt="Q10 To-Do List screenshot" /> |
+
 ### Run the Assignment
 
 Open any `index.html` in a browser, or serve the folder:

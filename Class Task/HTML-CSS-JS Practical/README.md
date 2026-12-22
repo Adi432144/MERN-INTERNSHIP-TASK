@@ -17,6 +17,21 @@ All 10 questions are implemented in this folder.
 
 Questions 7-10 are built inside the portfolio page as requested.
 
+## Screenshots
+
+| Question | Screenshot |
+| -------- | ---------- |
+| Q1 | `q1-basic-webpage/screenshot.png` |
+| Q2 | `q2-portfolio/screenshot.png` |
+| Q3 | `q3-student-registration/screenshot.png` |
+| Q4 | `q4-css-selectors/screenshot.png` |
+| Q5 | `q5-navbar-hover/screenshot.png` |
+| Q6 | `q6-responsive-cards/screenshot.png` |
+| Q7 | `q2-portfolio/q7-screenshot.png` |
+| Q8 | `q2-portfolio/q8-screenshot.png` |
+| Q9 | `q2-portfolio/q9-screenshot.png` |
+| Q10 | `q2-portfolio/q10-screenshot.png` |
+
 ## How to run
 
 Open any `index.html` in a browser, or serve the folder:
