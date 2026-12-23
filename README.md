@@ -12,7 +12,9 @@ A collection of internship tasks covering MERN stack development (MongoDB, Expre
 │   ├── day2-task1/   # Schemas Design Mongoose
 │   ├── day2-task2/   # React Dashboard Modular Views
 │   ├── day3-task1/   # JWT Auth Middleware Guard
-│   └── day3-task2/   # Context State & Hook Sync
+│   ├── day3-task2/   # Context State & Hook Sync
+│   ├── day4-task1/   # Interactive REST CRM Model
+│   └── day4-task2/   # Production Bundler Optimize
 └── Class Task/
     └── HTML-CSS-JS Practical/
         ├── q1-basic-webpage/
@@ -33,6 +35,8 @@ A collection of internship tasks covering MERN stack development (MongoDB, Expre
 | **Day 2 - Task 2** | React Dashboard Modular Views | State passed through functional components (`App` -> `TaskForm`, `TaskList`, `TaskItem`), Tailwind CSS, input validation, filters |
 | **Day 3 - Task 1** | JWT Auth Middleware Guard | Register/login with bcrypt, JWT stored in an httpOnly cookie, protected Express routes, React `AuthContext`, automated server and client tests |
 | **Day 3 - Task 2** | Context State & Hook Sync | `useTasks` hook using `useEffect` + Axios through the Vite proxy, loading/error/retry states, input validation, automated server and client tests |
+| **Day 4 - Task 1** | Interactive REST CRM Model | Mongoose `Company` + `Contact` reference models with `populate`, Express REST routes, Socket.IO `crm:changed` real-time listing, React `useCrm` hook + Tailwind UI, automated server and client tests |
+| **Day 4 - Task 2** | Production Bundler Optimize | Deploy-ready Release Board: Vite production build with `react-vendor` / `http-vendor` chunk splitting, sourcemaps off, Vercel (`vercel.json`) + Render (`render.yaml`) configs, mapped env variables (`VITE_API_URL`, `PORT`, `NODE_ENV`, `CLIENT_ORIGIN`), tests |
 
 ### Task Descriptions
 
@@ -109,6 +113,41 @@ A collection of internship tasks covering MERN stack development (MongoDB, Expre
   - Automated tests: server API test (Node test runner) and 5 client tests (Vitest + Testing Library)
   - README with API table, run/test steps, and environment variables
 
+#### Day 4 - Task 1: Interactive REST CRM Model
+
+- **Level:** 4
+- **Folder:** `portal task/day4-task1`
+- **About:** Combine React state and Express/Mongo queries to represent a complete relational real-time listing. New today: explain design choices in the README. Keep doing: README, input checks, tests.
+- **Design choices:**
+  - Two collections (`Company`, `Contact`) with a `Contact.company` `ObjectId` reference populated via `populate('company', 'name industry')`; contacts stay independent while the API returns relational data
+  - Socket.IO `crm:changed` broadcast after every mutation; one simple event tells all clients to silently refetch both collections, while the acting client also updates React state directly from each response for instant feedback
+  - `useCrm` hook owns server state (lists, loading, error, live status, mutations) with a request counter so older slow responses cannot overwrite newer data
+  - Vite proxies both `/api` and `/socket.io` (WebSocket) to Express, so the client uses same-origin Axios and `io()` without CORS
+  - Validation on both sides with matching messages: company/contact name min 2 chars, valid unique lowercase email, existing company (`Selected company does not exist`), status enum (`lead`, `active`, `inactive`)
+- **Implemented:**
+  - `server/models/Company.js` and `server/models/Contact.js` Mongoose schemas with validation
+  - REST routes: `GET/POST /api/companies`, `GET/POST /api/contacts`, `PATCH/DELETE /api/contacts/:id`, `GET /api/health`; error handler for invalid JSON, validation errors, invalid ids (`400`), duplicate email (`409`), missing records (`404`)
+  - `server.js` creates the HTTP server + Socket.IO and emits `crm:changed` on company/contact create, contact update, and delete
+  - Tailwind CRM dashboard: stat cards, live sync badge, company panel with contact counts, new-contact form, contacts table with populated company, inline status change, delete, loader, error banner with Retry, empty states
+  - Automated tests: 4 server integration tests (Node test runner + `mongodb-memory-server`, including a real Socket.IO broadcast test) and 7 client tests (Vitest + Testing Library)
+  - README with design choices, project structure, API table, environment variables, and run/test steps
+
+#### Day 4 - Task 2: Production Bundler Optimize
+
+- **Level:** 4
+- **Folder:** `portal task/day4-task2`
+- **About:** Deploy web client and server to platforms with proper environment variables mapping. New today: explain design choices in the README. Keep doing: README, input checks, tests.
+- **Design choices:**
+  - **Bundler optimization:** Vite 8 production build splits `react-vendor` (React + scheduler) and `http-vendor` (Axios) from the small app `index` chunk via Rolldown `output.codeSplitting.groups`; content-hashed assets, CSS code splitting, gzip size reporting, `sourcemap: false`; Express API uses `compression`
+  - **Environment mapping:** client `api.js` uses `VITE_API_URL || '/api'` (set in Vercel for production; Vite dev/preview proxy `VITE_API_PROXY` locally); server reads `PORT` (injected by Render), `NODE_ENV` (shown by `/api/health`), and comma-separated `CLIENT_ORIGIN` for CORS; `.env.example` and `client/.env.production.example` document every variable
+  - **Platform configs:** `vercel.json` sets client install/build commands, `outputDirectory: client/dist`, and SPA rewrite; `render.yaml` describes the Render Node web service with health check and `CLIENT_ORIGIN` left as a dashboard secret; README explains deploying from the monorepo via Root Directory settings
+- **Implemented:**
+  - Release Board app: publish releases (`version`, `title`, `channel`, `notes`) and browse release history with channel badges, stats, dates, loader, error + Retry, and `API online · <NODE_ENV>` status pill
+  - Express API with `createApp()`: `GET /api/health`, `GET /api/releases`, `POST /api/releases`, CORS from `CLIENT_ORIGIN`, compression, and validation (version format/uniqueness `409`, title 3-80 chars, notes max 300, channel enum, invalid JSON `400`, unknown route `404`)
+  - Production build verified: `dist/assets` contains hashed `react-vendor`, `http-vendor`, `index` JS chunks and CSS; local `vite preview` on `http://localhost:4173` with `/api` proxy talks to the API running with `NODE_ENV=production`
+  - Automated tests: 5 server tests (Node test runner: health/env mapping, seeded listing, CORS allow/deny, validation errors, create/defaults/duplicate, malformed JSON, 404) and 5 client tests (Vitest + Testing Library)
+  - README with design choices, bundler details, env mapping table, Vercel/Render deployment steps, and run/build/test commands
+
 ### Screenshots
 
 | Task | Screenshot |
@@ -119,24 +158,26 @@ A collection of internship tasks covering MERN stack development (MongoDB, Expre
 | Day 2 - Task 2 | <img src="portal%20task/day2-task2/screenshot.png" width="420" alt="Day 2 Task 2 screenshot" /> |
 | Day 3 - Task 1 | <img src="portal%20task/day3-task1/screenshot.png" width="420" alt="Day 3 Task 1 screenshot" /> |
 | Day 3 - Task 2 | <img src="portal%20task/day3-task2/screenshot.png" width="420" alt="Day 3 Task 2 screenshot" /> |
+| Day 4 - Task 1 | <img src="portal%20task/day4-task1/screenshot.png" width="420" alt="Day 4 Task 1 screenshot" /> |
+| Day 4 - Task 2 | <img src="portal%20task/day4-task2/screenshot.png" width="420" alt="Day 4 Task 2 screenshot" /> |
 
 ### Tech Stack
 
-- **Backend:** Node.js, Express, MongoDB, Mongoose, JWT (`jsonwebtoken`), `bcryptjs`, `cookie-parser`, `dotenv`
-- **Frontend:** React, Vite, Tailwind CSS, Axios
+- **Backend:** Node.js, Express, MongoDB, Mongoose, JWT (`jsonwebtoken`), `bcryptjs`, `cookie-parser`, `dotenv`, Socket.IO, `cors`, `compression`
+- **Frontend:** React, Vite (Rolldown production builds), Tailwind CSS, Axios, `socket.io-client`
 - **Testing:** Node test runner, Vitest, Testing Library, `mongodb-memory-server`
 
 ### Prerequisites
 
 - Node.js 20+ and npm
-- MongoDB running locally for `day2-task1` and `day3-task1` (or provide a `MONGODB_URI`)
+- MongoDB running locally for `day2-task1`, `day3-task1`, and `day4-task1` (or provide a `MONGODB_URI`)
 
 ### Run a Portal Task
 
 Each task folder contains its own `README.md`. From the repository root:
 
 ```bash
-# Full-stack tasks (Day 1 Task 1, Day 3 Task 1, Day 3 Task 2)
+# Full-stack tasks (Day 1 Task 1, Day 3 Task 1, Day 3 Task 2, Day 4 Task 1, Day 4 Task 2)
 cd "portal task/day3-task1"
 npm run install:all
 npm run dev
@@ -145,6 +186,15 @@ npm run dev
 cd "portal task/day2-task2"
 npm install
 npm run dev
+```
+
+For the Day 4 Task 2 optimized build and local production check:
+
+```bash
+cd "portal task/day4-task2"
+npm run install:all
+npm run build
+npm run preview   # serves client/dist on http://localhost:4173 with the /api proxy
 ```
 
 Default URLs:
@@ -162,9 +212,15 @@ npm test
 
 cd "portal task/day3-task2"
 npm test
+
+cd "portal task/day4-task1"
+npm test
+
+cd "portal task/day4-task2"
+npm test
 ```
 
-`day3-task1` server tests use `mongodb-memory-server`, so a local MongoDB is not required for testing (the first run downloads and caches a MongoDB binary).
+`day3-task1` and `day4-task1` server tests use `mongodb-memory-server`, so a local MongoDB is not required for testing (the first run downloads and caches a MongoDB binary). `day4-task2` tests run without a database.
 
 ## HTML, CSS & JavaScript Practical Assignment
 
