@@ -14,7 +14,13 @@ A collection of internship tasks covering MERN stack development (MongoDB, Expre
 │   ├── day3-task1/   # JWT Auth Middleware Guard
 │   ├── day3-task2/   # Context State & Hook Sync
 │   ├── day4-task1/   # Interactive REST CRM Model
+│   │   ├── client/   # React UI: App, CompanyPanel, ContactForm, ContactList, useCrm hook, tests
+│   │   └── server/   # Express routes (companies, contacts), Company/Contact models, Socket.IO, tests
 │   └── day4-task2/   # Production Bundler Optimize
+│       ├── client/   # React Release Board, optimized Vite config, client tests
+│       ├── server/   # Express API (health, releases), env/CORS mapping, server tests
+│       ├── vercel.json
+│       └── render.yaml
 └── Class Task/
     └── HTML-CSS-JS Practical/
         ├── q1-basic-webpage/
