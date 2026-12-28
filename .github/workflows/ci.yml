@@ -23,6 +23,8 @@ jobs:
           - portal task/day7-task2
           - portal task/day8-task1
           - portal task/day8-task2
+          - portal task/day9-task1
+          - portal task/day9-task2
     defaults:
       run:
         working-directory: ${{ matrix.task }}

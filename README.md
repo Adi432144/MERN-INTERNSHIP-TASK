@@ -42,11 +42,19 @@ A collection of internship tasks covering MERN stack development (MongoDB, Expre
 │   ├── day8-task1/   # Interactive REST CRM Model (Library Management System)
 │   │   ├── client/   # React + Socket.IO real-time relational UI, tests
 │   │   └── server/   # Express + Mongoose + Socket.IO CRM API, tests
-│   └── day8-task2/   # Production Bundler Optimize (Library Management System)
-│       ├── client/   # Optimized Vite build (vendor chunk split), tests
-│       ├── server/   # Express API with CORS/compression/env mapping, tests
-│       ├── vercel.json
-│       └── render.yaml
+?   ??? day8-task2/   # Production Bundler Optimize (Library Management System)
+?   ?   ??? client/   # Optimized Vite build (vendor chunk split), tests
+?   ?   ??? server/   # Express API with CORS/compression/env mapping, tests
+?   ?   ??? vercel.json
+?   ?   ??? render.yaml
+?   ??? day9-task1/   # Full MERN Project Init (Hospital Appointment Booking)
+?   ?   ??? client/   # React booking UI, Vite proxy, tests
+?   ?   ??? server/   # Express API, validation, logger/error handler, tests
+?   ??? day9-task2/   # Express Server Architecture (Hospital Appointment Booking)
+?       ??? routes/   # Appointment/doctor routes
+?       ??? middleware/ # Validation + global error handler
+?       ??? lib/      # Logger
+?       ??? test/     # Node tests
 ├── .github/workflows/ci.yml   # Runs task tests on every push/PR
 └── Class Task/
     └── HTML-CSS-JS Practical/
@@ -78,6 +86,8 @@ A collection of internship tasks covering MERN stack development (MongoDB, Expre
 | **Day 7 - Task 2** | Context State & Hook Sync (Library) | `LibraryContext` shares synced state; `useLibraryResource` hook (Axios + `useEffect`) with loaders, abort/stale-response guards, retry; debounced search, per-panel error recovery, env-driven policy on both sides (`BORROW_DAYS`, `FINE_PER_DAY`, `VITE_SEARCH_DEBOUNCE_MS`), server + client tests |
 | **Day 8 - Task 1** | Interactive REST CRM Model (Library) | Relational `Shelf` + `Book` (ObjectId ref + `populate`), REST CRUD/search, Socket.IO `library:changed` real-time refetch, React hook with optimistic updates, validation + edge-case tests, env config |
 | **Day 8 - Task 2** | Production Bundler Optimize (Library) | Vite production build with `react-vendor`/`http-vendor` chunk split, hashed assets, no sourcemaps; Express API with CORS allowlist + compression + env mapping; Vercel/Render configs; tests + CI on push |
+| **Day 9 - Task 1** | Full MERN Project Init (Hospital Appointment Booking) | Sibling client/server MERN init with `concurrently`, env-driven config/proxy, validated booking API, in-memory store, structured logging + safe error handling, tests, and measured timing numbers in README |
+| **Day 9 - Task 2** | Express Server Architecture (Hospital Appointment Booking) | Layered Express API with routing, validation middleware, global JSON error handler, env config, doctor/day capacity rules, status updates, edge-case tests, and measured timing numbers in README |
 
 ### Task Descriptions
 
@@ -345,6 +355,32 @@ A collection of internship tasks covering MERN stack development (MongoDB, Expre
   - Automated tests: 5 server tests + 5 client tests
   - README with build output, env mapping table, Vercel/Render deployment steps
 
+#### Day 9 - Task 1: Full MERN Project Init ? Hospital Appointment Booking
+
+- **Level:** 9 (Intermediate)
+- **Folder:** `portal task/day9-task1`
+- **About:** Start MERN project with clear folder structure and dependency setup. New today: measure how long it takes and put the numbers in README. Keep doing: README, input checks, tests, design choices, error handling, edge-case tests, settings outside code, run tests automatically on every push.
+- **Design choices:**
+  - Root `concurrently` runs sibling `client` (Vite/React) + `server` (Express) together; `install:all` installs all packages
+  - Settings live outside code: `server/config.js` loads `.env` (PORT/NODE_ENV/LOG_LEVEL/JSON_LIMIT/CLIENT_ORIGIN/APP_NAME/SLOT_MINUTES); client reads `VITE_API_PROXY`/`VITE_API_URL`/`VITE_APP_NAME`; `.env.example` committed, real `.env` ignored
+  - Appointment API validates required fields, types, phone format, doctor id, ISO date, and future-date rule; store blocks double-booked doctor slots (409)
+  - Global JSON error handler + structured logger; `uncaughtException`/`unhandledRejection` are logged so the process stays alive
+  - Node tests + Vitest UI tests cover config, validation, invalid JSON, 404, booking flow, and edge cases
+- **Tests:** `npm test` (5 server + 5 client tests)
+
+#### Day 9 - Task 2: Express Server Architecture ? Hospital Appointment Booking
+
+- **Level:** 9 (Intermediate)
+- **Folder:** `portal task/day9-task2`
+- **About:** Set up Express server and define core routes. New today: measure how long it takes and put the numbers in README. Keep doing: README, input checks, tests, design choices, error handling, edge-case tests, settings outside code, run tests automatically on every push.
+- **Design choices:**
+  - Layered Express architecture: config/env -> app wiring -> routes -> validation middleware -> store (business rules) -> global error handler/logger
+  - Routes: health, doctors, list/create/get appointments, and PATCH status (`booked|completed|cancelled`)
+  - Validation middleware enforces required fields/types/lengths/phone/ids/dates/future-date/status enum; store enforces doctor slot conflicts and per-doctor-per-day capacity (`MAX_APPOINTMENTS_PER_DOCTOR_DAY`)
+  - Central error handler returns JSON for 400/404/409/413/500, handles malformed JSON, and logs request context; process-level handlers keep server alive
+  - Node built-in tests cover config, happy path, validation, conflict/capacity, invalid ids, status transitions, and 404
+- **Tests:** `npm test` (5 tests)
+
 ### Screenshots
 
 | Task | Screenshot |
@@ -365,6 +401,8 @@ A collection of internship tasks covering MERN stack development (MongoDB, Expre
 | Day 7 - Task 2 | <img src="portal%20task/day7-task2/screenshot.png" width="420" alt="Day 7 Task 2 screenshot" /> |
 | Day 8 - Task 1 | <img src="portal%20task/day8-task1/screenshot.png" width="420" alt="Day 8 Task 1 screenshot" /> |
 | Day 8 - Task 2 | <img src="portal%20task/day8-task2/screenshot.png" width="420" alt="Day 8 Task 2 screenshot" /> |
+| Day 9 - Task 1 | <img src="portal%20task/day9-task1/screenshot.png" width="420" alt="Day 9 Task 1 screenshot" /> |
+| Day 9 - Task 2 | <img src="portal%20task/day9-task2/screenshot.png" width="420" alt="Day 9 Task 2 screenshot" /> |
 
 ### Tech Stack
 
@@ -375,7 +413,7 @@ A collection of internship tasks covering MERN stack development (MongoDB, Expre
 ### Prerequisites
 
 - Node.js 20+ and npm
-- MongoDB running locally for `day2-task1`, `day3-task1`, `day4-task1`, `day6-task1`, `day7-task1`, and `day8-task1` (or provide a `MONGODB_URI`)
+- MongoDB running locally for `day2-task1`, `day3-task1`, `day4-task1`, `day6-task1`, `day7-task1`, and `day8-task1` (or provide a `MONGODB_URI`) (Day 9 tasks use an in-memory store and do not require MongoDB)
 
 ### Run a Portal Task
 
@@ -383,7 +421,7 @@ Each task folder contains its own `README.md`. From the repository root:
 
 ```bash
 # Full-stack tasks (Day 1 Task 1, Day 3 Task 1, Day 3 Task 2, Day 4 Task 1, Day 4 Task 2,
-#                  Day 5 Task 1, Day 7 Task 1, Day 7 Task 2, Day 8 Task 1, Day 8 Task 2)
+#                  Day 5 Task 1, Day 7 Task 1, Day 7 Task 2, Day 8 Task 1, Day 8 Task 2, Day 9 Task 1)
 cd "portal task/day3-task1"
 npm run install:all
 npm run dev
@@ -453,9 +491,16 @@ npm test
 
 cd "portal task/day8-task2"
 npm test
+
+cd "portal task/day9-task1"
+npm test
+
+cd "portal task/day9-task2"
+npm install
+npm test
 ```
 
-`day3-task1`, `day4-task1`, `day6-task1`, `day7-task1`, and `day8-task1` server tests use `mongodb-memory-server`, so a local MongoDB is not required for testing (the first run downloads and caches a MongoDB binary). `day4-task2`, `day5-task2`, `day6-task2`, `day7-task2`, and `day8-task2` tests run without a database.
+`day3-task1`, `day4-task1`, `day6-task1`, `day7-task1`, and `day8-task1` server tests use `mongodb-memory-server`, so a local MongoDB is not required for testing (the first run downloads and caches a MongoDB binary). `day4-task2`, `day5-task2`, `day6-task2`, `day7-task2`, `day8-task2`, `day9-task1`, and `day9-task2` tests run without a database.
 
 GitHub Actions also runs these task test suites on every push/PR (`.github/workflows/ci.yml`).
 
