@@ -36,9 +36,18 @@ A collection of internship tasks covering MERN stack development (MongoDB, Expre
 │   ├── day7-task1/   # JWT Auth Middleware Guard (Library Management System)
 │   │   ├── client/   # AuthContext, auth screens, protected catalogue, tests
 │   │   └── server/   # JWT cookie auth API, role guards, config module, tests
-│   └── day7-task2/   # Context State & Hook Sync (Library Management System)
-│       ├── client/   # LibraryContext, resource/debounce hooks, dashboard panels, tests
-│       └── server/   # Express API with env-driven policy, store, validation, tests
+│   ├── day7-task2/   # Context State & Hook Sync (Library Management System)
+│   │   ├── client/   # LibraryContext, resource/debounce hooks, dashboard panels, tests
+│   │   └── server/   # Express API with env-driven policy, store, validation, tests
+│   ├── day8-task1/   # Interactive REST CRM Model (Library Management System)
+│   │   ├── client/   # React + Socket.IO real-time relational UI, tests
+│   │   └── server/   # Express + Mongoose + Socket.IO CRM API, tests
+│   └── day8-task2/   # Production Bundler Optimize (Library Management System)
+│       ├── client/   # Optimized Vite build (vendor chunk split), tests
+│       ├── server/   # Express API with CORS/compression/env mapping, tests
+│       ├── vercel.json
+│       └── render.yaml
+├── .github/workflows/ci.yml   # Runs task tests on every push/PR
 └── Class Task/
     └── HTML-CSS-JS Practical/
         ├── q1-basic-webpage/
@@ -67,6 +76,8 @@ A collection of internship tasks covering MERN stack development (MongoDB, Expre
 | **Day 5 - Task 2** | Express Server Architecture (Library) | Server-only Express API: CRUD routes with search/category filters, layered validation middleware, normalized ISBN + duplicate `409`, structured JSON logging, no-crash process guards, `400`/`413`/`404`/`500` error mapping, tests |
 | **Day 7 - Task 1** | JWT Auth Middleware Guard (Library) | JWT sessions in httpOnly cookies, bcrypt hashing, `auth` + `requireRole` middleware guards, React `AuthContext` session restore, reader vs librarian permissions, all settings in env config (`JWT_SECRET`, `COOKIE_*`, `BCRYPT_ROUNDS`), server + client tests |
 | **Day 7 - Task 2** | Context State & Hook Sync (Library) | `LibraryContext` shares synced state; `useLibraryResource` hook (Axios + `useEffect`) with loaders, abort/stale-response guards, retry; debounced search, per-panel error recovery, env-driven policy on both sides (`BORROW_DAYS`, `FINE_PER_DAY`, `VITE_SEARCH_DEBOUNCE_MS`), server + client tests |
+| **Day 8 - Task 1** | Interactive REST CRM Model (Library) | Relational `Shelf` + `Book` (ObjectId ref + `populate`), REST CRUD/search, Socket.IO `library:changed` real-time refetch, React hook with optimistic updates, validation + edge-case tests, env config |
+| **Day 8 - Task 2** | Production Bundler Optimize (Library) | Vite production build with `react-vendor`/`http-vendor` chunk split, hashed assets, no sourcemaps; Express API with CORS allowlist + compression + env mapping; Vercel/Render configs; tests + CI on push |
 
 ### Task Descriptions
 
@@ -297,6 +308,43 @@ A collection of internship tasks covering MERN stack development (MongoDB, Expre
   - Automated tests: 6 server tests + 10 client tests
   - README with design choices, structure, API/env tables, edge cases, run/test steps
 
+#### Day 8 - Task 1: Interactive REST CRM Model — Library Management System
+
+- **Level:** 8 (Intermediate)
+- **Folder:** `portal task/day8-task1`
+- **About:** Combine React state and Express/Mongo queries for a complete relational real-time listing. New today: run tests automatically on every push (GitHub Actions). Keep doing: README, input checks, tests, design choices, error handling, edge-case tests, settings outside code.
+- **Design choices:**
+  - Two collections (`Shelf`, `Book`) with `Book.shelf` as an ObjectId reference; `populate('shelf', 'name location')` returns joined rows so the UI renders relational data directly
+  - Socket.IO emits a single `library:changed` event after every mutation; clients silently refetch both lists (simple, drift-free) while the acting client also applies the API response optimistically
+  - A `useLibraryCrm` hook owns server state (loading/loaded/error/live/lists/mutations) with a request-id guard to prevent stale refetches from overwriting newer data
+  - Vite proxies `/api` and `/socket.io` (WebSocket) to Express so the client uses same-origin requests with no hardcoded CORS URLs in dev
+  - Validation on both sides with matching messages; server enforces real constraints (existing shelf, duplicate ISBN `409`, invalid id `400`)
+  - Settings in env/config (`PORT`, `MONGODB_URI`, `LOG_LEVEL`, `JSON_LIMIT`, `CLIENT_ORIGIN`, `VITE_*`)
+- **Implemented:**
+  - Models: `Shelf` (name/location + `bookCount` virtual) and `Book` (title/author/isbn/category/copies + `shelf` ref + `isAvailable` virtual)
+  - Routes: shelf list/create, book list/search/filter/create/patch/delete, health; global error handler maps validation/cast/duplicate/JSON/size/404 errors
+  - React UI: stat cards, live-sync badge, shelf panel with counts, book form, relational table with remove, loader/error+Retry/empty states
+  - Automated tests: 5 server tests (Node + `mongodb-memory-server`, including real Socket.IO broadcast) and 7 client tests (Vitest + Testing Library)
+  - GitHub Actions CI (`.github/workflows/ci.yml`) runs task tests on every push/PR
+
+#### Day 8 - Task 2: Production Bundler Optimize — Library Management System
+
+- **Level:** 8 (Intermediate)
+- **Folder:** `portal task/day8-task2`
+- **About:** Deploy web client and server to platforms with proper environment variable mapping. New today: run tests automatically on every push (GitHub Actions). Keep doing: README, input checks, tests, design choices, error handling, edge-case tests, settings outside code.
+- **Design choices:**
+  - Vite 8 / Rolldown production build splits vendor code into long-term-cacheable chunks (`react-vendor`, `http-vendor`) via `codeSplitting.groups`; app code stays small; hashed assets, `sourcemap: false`, `cssCodeSplit: true`, gzip size reporting
+  - `VITE_API_URL` maps the client to `/api` locally (proxy) or a real Render URL in production without code changes
+  - Server CORS allowlist is driven by comma-separated `CLIENT_ORIGIN` env so only the deployed Vercel frontend is allowed; `PORT`/`NODE_ENV`/`APP_NAME`/`JSON_LIMIT` are env-mapped and surfaced by `/api/health`
+  - `compression()` reduces payload size; validation and JSON error mapping stay consistent
+  - Platform configs included: `vercel.json` (build client, SPA rewrite) and `render.yaml` (Node web service, health check)
+- **Implemented:**
+  - Library Catalogue app: health status pill (env-mapped), search, validated add-book form, catalogue table, loader/error+Retry states
+  - Production build verified (`npm run build`): separate `react-vendor` (217.50 kB / 68.01 kB gzip), `http-vendor` (62.17 kB / 22.54 kB gzip), app chunk (9.69 kB / 3.28 kB gzip), hashed CSS
+  - Server: `/api/health`, `/api/books` list/search/create with validation, duplicate ISBN `409`, CORS allow/deny, bad JSON/oversized body handling
+  - Automated tests: 5 server tests + 5 client tests
+  - README with build output, env mapping table, Vercel/Render deployment steps
+
 ### Screenshots
 
 | Task | Screenshot |
@@ -315,6 +363,8 @@ A collection of internship tasks covering MERN stack development (MongoDB, Expre
 | Day 5 - Task 2 | <img src="portal%20task/day5-task2/screenshot.png" width="420" alt="Day 5 Task 2 screenshot" /> |
 | Day 7 - Task 1 | <img src="portal%20task/day7-task1/screenshot.png" width="420" alt="Day 7 Task 1 screenshot" /> |
 | Day 7 - Task 2 | <img src="portal%20task/day7-task2/screenshot.png" width="420" alt="Day 7 Task 2 screenshot" /> |
+| Day 8 - Task 1 | <img src="portal%20task/day8-task1/screenshot.png" width="420" alt="Day 8 Task 1 screenshot" /> |
+| Day 8 - Task 2 | <img src="portal%20task/day8-task2/screenshot.png" width="420" alt="Day 8 Task 2 screenshot" /> |
 
 ### Tech Stack
 
@@ -325,7 +375,7 @@ A collection of internship tasks covering MERN stack development (MongoDB, Expre
 ### Prerequisites
 
 - Node.js 20+ and npm
-- MongoDB running locally for `day2-task1`, `day3-task1`, `day4-task1`, `day6-task1`, and `day7-task1` (or provide a `MONGODB_URI`)
+- MongoDB running locally for `day2-task1`, `day3-task1`, `day4-task1`, `day6-task1`, `day7-task1`, and `day8-task1` (or provide a `MONGODB_URI`)
 
 ### Run a Portal Task
 
@@ -333,7 +383,7 @@ Each task folder contains its own `README.md`. From the repository root:
 
 ```bash
 # Full-stack tasks (Day 1 Task 1, Day 3 Task 1, Day 3 Task 2, Day 4 Task 1, Day 4 Task 2,
-#                  Day 5 Task 1, Day 7 Task 1, Day 7 Task 2)
+#                  Day 5 Task 1, Day 7 Task 1, Day 7 Task 2, Day 8 Task 1, Day 8 Task 2)
 cd "portal task/day3-task1"
 npm run install:all
 npm run dev
@@ -397,9 +447,17 @@ npm test
 
 cd "portal task/day7-task2"
 npm test
+
+cd "portal task/day8-task1"
+npm test
+
+cd "portal task/day8-task2"
+npm test
 ```
 
-`day3-task1`, `day4-task1`, `day6-task1`, and `day7-task1` server tests use `mongodb-memory-server`, so a local MongoDB is not required for testing (the first run downloads and caches a MongoDB binary). `day4-task2`, `day5-task2`, `day6-task2`, and `day7-task2` tests run without a database.
+`day3-task1`, `day4-task1`, `day6-task1`, `day7-task1`, and `day8-task1` server tests use `mongodb-memory-server`, so a local MongoDB is not required for testing (the first run downloads and caches a MongoDB binary). `day4-task2`, `day5-task2`, `day6-task2`, `day7-task2`, and `day8-task2` tests run without a database.
+
+GitHub Actions also runs these task test suites on every push/PR (`.github/workflows/ci.yml`).
 
 ## HTML, CSS & JavaScript Practical Assignment
 

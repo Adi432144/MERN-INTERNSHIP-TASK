@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        task:
+          - portal task/day3-task1
+          - portal task/day3-task2
+          - portal task/day4-task1
+          - portal task/day4-task2
+          - portal task/day5-task1
+          - portal task/day5-task2
+          - portal task/day6-task1
+          - portal task/day6-task2
+          - portal task/day7-task1
+          - portal task/day7-task2
+          - portal task/day8-task1
+          - portal task/day8-task2
+    defaults:
+      run:
+        working-directory: ${{ matrix.task }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: ${{ matrix.task }}/**/package-lock.json
+
+      - name: Install dependencies
+        run: |
+          if [ -f package.json ] && grep -q '"install:all"' package.json; then
+            npm run install:all
+          else
+            npm install
+          fi
+
+      - name: Run tests
+        run: npm test
