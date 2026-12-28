@@ -16,11 +16,18 @@ A collection of internship tasks covering MERN stack development (MongoDB, Expre
 │   ├── day4-task1/   # Interactive REST CRM Model
 │   │   ├── client/   # React UI: App, CompanyPanel, ContactForm, ContactList, useCrm hook, tests
 │   │   └── server/   # Express routes (companies, contacts), Company/Contact models, Socket.IO, tests
-│   └── day4-task2/   # Production Bundler Optimize
-│       ├── client/   # React Release Board, optimized Vite config, client tests
-│       ├── server/   # Express API (health, releases), env/CORS mapping, server tests
-│       ├── vercel.json
-│       └── render.yaml
+│   ├── day4-task2/   # Production Bundler Optimize
+│   │   ├── client/   # React Release Board, optimized Vite config, client tests
+│   │   ├── server/   # Express API (health, releases), env/CORS mapping, server tests
+│   │   ├── vercel.json
+│   │   └── render.yaml
+│   ├── day6-task1/   # Schemas Design Mongoose (Library Management System)
+│   │   ├── models/   # Book, Member, Loan schemas with validation + virtuals
+│   │   ├── middleware/ # Raw JSON type validation + global error handler
+│   │   ├── routes/   # books, members, loans REST routes
+│   │   └── test/     # 8 tests on mongodb-memory-server
+│   └── day6-task2/   # React Dashboard Modular Views (Library Management System)
+│       └── src/      # App, 9 modular components, validation utils, seed data, tests
 └── Class Task/
     └── HTML-CSS-JS Practical/
         ├── q1-basic-webpage/
@@ -43,6 +50,8 @@ A collection of internship tasks covering MERN stack development (MongoDB, Expre
 | **Day 3 - Task 2** | Context State & Hook Sync | `useTasks` hook using `useEffect` + Axios through the Vite proxy, loading/error/retry states, input validation, automated server and client tests |
 | **Day 4 - Task 1** | Interactive REST CRM Model | Mongoose `Company` + `Contact` reference models with `populate`, Express REST routes, Socket.IO `crm:changed` real-time listing, React `useCrm` hook + Tailwind UI, automated server and client tests |
 | **Day 4 - Task 2** | Production Bundler Optimize | Deploy-ready Release Board: Vite production build with `react-vendor` / `http-vendor` chunk splitting, sourcemaps off, Vercel (`vercel.json`) + Render (`render.yaml`) configs, mapped env variables (`VITE_API_URL`, `PORT`, `NODE_ENV`, `CLIENT_ORIGIN`), tests |
+| **Day 6 - Task 1** | Schemas Design Mongoose (Library) | Mongoose `Book`, `Member`, `Loan` collections with validation, references and virtuals (`isAvailable`, `availabilityLabel`, `initials`, `membershipLabel`, `isReturned`, `isOverdue`, `overdueDays`, `fine`, `status`), Express REST API, edge-case tests for empty / very large / wrong-type input |
+| **Day 6 - Task 2** | React Dashboard Modular Views (Library) | "Shelfwise" library dashboard: `App` owns state and passes it down to 9 functional components (Sidebar, Topbar, StatCards, BookTable, BookForm, MemberGrid, LoanForm, LoanList, ErrorBoundary), Tailwind CSS, catalogue/members/circulation views, input validation, edge-case tests |
 
 ### Task Descriptions
 
@@ -154,6 +163,47 @@ A collection of internship tasks covering MERN stack development (MongoDB, Expre
   - Automated tests: 5 server tests (Node test runner: health/env mapping, seeded listing, CORS allow/deny, validation errors, create/defaults/duplicate, malformed JSON, 404) and 5 client tests (Vitest + Testing Library)
   - README with design choices, bundler details, env mapping table, Vercel/Render deployment steps, and run/build/test commands
 
+#### Day 6 - Task 1: Schemas Design Mongoose — Library Management System
+
+- **Level:** 6
+- **Folder:** `portal task/day6-task1`
+- **About:** Establish structured collections, validation, and virtuals in MongoDB data models for a Library Management System. New today: tests for edge cases — empty, very large and wrong-type input. Keep doing: README, input checks, tests, design choices explanation, error handling.
+- **Design choices:**
+  - Three collections — `Book`, `Member`, `Loan` — with `Loan.book` and `Loan.member` ObjectId references populated for relational responses
+  - `availableCopies` is stored on `Book` so availability checks are atomic per loan request; returns are capped at `copies` so shelf counts never exceed the total
+  - Clock-dependent fields (`isOverdue`, `fine`, `status`) are Mongoose virtuals computed on read via `toJSON: { virtuals: true }`, so they stay accurate without background jobs
+  - Raw-JSON validation middleware runs before Mongoose because Mongoose silently casts wrong types (`title: 42` → `"42"`); clear `400` messages are returned for wrong types, empty values and over-long strings
+  - Tests use `mongodb-memory-server` so unique indexes and `populate()` behave like a real MongoDB without a local install
+  - Loan policy (`LOAN_DAYS`, `FINE_PER_DAY`) and runtime settings live in `.env` / `.env.example`, not in code
+- **Implemented:**
+  - `models/Book.js` — title 2–120, author 2–80, normalized unique ISBN, category enum, copies 0–500 whole number, virtuals `isAvailable` and `availabilityLabel`
+  - `models/Member.js` — validated name, unique lowercase email, `membershipType` enum, `active`, `joinedAt`, virtuals `initials` and `membershipLabel`
+  - `models/Loan.js` — required `book`/`member` refs, `borrowedAt`, `dueDate` (default 14 days), `returnedAt`, virtuals `isReturned`, `isOverdue`, `overdueDays`, `daysUntilDue`, `fine`, `status`
+  - REST routes under `/api/books`, `/api/members`, `/api/loans` (list/get/create/delete, member loans, loan create/return with availability updates and conflict checks)
+  - Global error handler: Mongoose validation `400`, cast errors `400`, duplicate keys `409`, malformed JSON `400`, payload over `20kb` `413`, unknown route `404`, structured JSON request logs
+  - Automated tests: 4 model tests + 4 API integration tests (8 passing)
+  - README with design choices, model/API tables, edge-case list, environment variables and test notes
+
+#### Day 6 - Task 2: React Dashboard Modular Views — Library Management System
+
+- **Level:** 6
+- **Folder:** `portal task/day6-task2`
+- **About:** Draft a modular UI passing state down through functional components with Tailwind styling for a Library Management System. New today: tests for edge cases — empty, very large and wrong-type input. Keep doing: README, input checks, tests, design choices explanation, error handling.
+- **Design choices:**
+  - Explicit prop drilling instead of Context: the tree is shallow and `App` is the single source of truth for `books`, `members`, `loans`, `view` and `search`; Day 7 introduces Context
+  - `books` and `loans` are separate collections; availability is updated together with loan creation/return so catalogue and circulation views always agree
+  - Pure validation utilities (`src/utils/validation.js`) hold the rules and are shared by the forms and the edge-case tests, including wrong-type inputs a browser form cannot easily produce
+  - ISBNs are normalized (hyphens/spaces stripped) before duplicate checks, so `978-0-13-475759-9` matches `9780134757599`
+  - Defensive components (`safeList`, guarded date formatting) plus an `ErrorBoundary` around `App` give two layers of protection against malformed data or render failures
+  - Local seed data keeps the task focused on React composition and state flow; Day 7 swaps it for hook-based API calls
+- **Implemented:**
+  - 9 functional components: `Sidebar`, `Topbar`, `StatCards`, `BookTable`, `BookForm`, `MemberGrid`, `LoanForm`, `LoanList`, `ErrorBoundary`
+  - Three views: Catalogue (search + availability + book form), Members (tier/status/open-loan counts), Circulation (loans with active/overdue/returned badges + lend/return forms)
+  - Book input checks (title, author, ISBN, copies, category, duplicate ISBN) and loan checks (valid ids, existing records, active member, available copy, no duplicate open loan)
+  - Tailwind CSS v4 via `@tailwindcss/vite`; loading-safe rendering of invalid dates and malformed list props
+  - Automated tests: 9 Vitest + Testing Library tests covering stats, search, empty/over-long/wrong-type input, add/duplicate book, members, loan/return flow, validation utilities and ErrorBoundary recovery
+  - README with design choices, component structure, run/test steps and edge-case list
+
 ### Screenshots
 
 | Task | Screenshot |
@@ -166,6 +216,8 @@ A collection of internship tasks covering MERN stack development (MongoDB, Expre
 | Day 3 - Task 2 | <img src="portal%20task/day3-task2/screenshot.png" width="420" alt="Day 3 Task 2 screenshot" /> |
 | Day 4 - Task 1 | <img src="portal%20task/day4-task1/screenshot.png" width="420" alt="Day 4 Task 1 screenshot" /> |
 | Day 4 - Task 2 | <img src="portal%20task/day4-task2/screenshot.png" width="420" alt="Day 4 Task 2 screenshot" /> |
+| Day 6 - Task 1 | <img src="portal%20task/day6-task1/screenshot.png" width="420" alt="Day 6 Task 1 screenshot" /> |
+| Day 6 - Task 2 | <img src="portal%20task/day6-task2/screenshot.png" width="420" alt="Day 6 Task 2 screenshot" /> |
 
 ### Tech Stack
 
@@ -176,7 +228,7 @@ A collection of internship tasks covering MERN stack development (MongoDB, Expre
 ### Prerequisites
 
 - Node.js 20+ and npm
-- MongoDB running locally for `day2-task1`, `day3-task1`, and `day4-task1` (or provide a `MONGODB_URI`)
+- MongoDB running locally for `day2-task1`, `day3-task1`, `day4-task1`, and `day6-task1` (or provide a `MONGODB_URI`)
 
 ### Run a Portal Task
 
@@ -188,8 +240,13 @@ cd "portal task/day3-task1"
 npm run install:all
 npm run dev
 
-# Single-project tasks (Day 1 Task 2, Day 2 Task 1, Day 2 Task 2)
+# Single-project tasks (Day 1 Task 2, Day 2 Task 1, Day 2 Task 2, Day 6 Task 1, Day 6 Task 2)
 cd "portal task/day2-task2"
+npm install
+npm run dev
+
+# Day 6 Task 2 library dashboard
+cd "portal task/day6-task2"
 npm install
 npm run dev
 ```
@@ -224,9 +281,15 @@ npm test
 
 cd "portal task/day4-task2"
 npm test
+
+cd "portal task/day6-task1"
+npm test
+
+cd "portal task/day6-task2"
+npm test
 ```
 
-`day3-task1` and `day4-task1` server tests use `mongodb-memory-server`, so a local MongoDB is not required for testing (the first run downloads and caches a MongoDB binary). `day4-task2` tests run without a database.
+`day3-task1`, `day4-task1`, and `day6-task1` server tests use `mongodb-memory-server`, so a local MongoDB is not required for testing (the first run downloads and caches a MongoDB binary). `day4-task2`, `day6-task2` tests run without a database.
 
 ## HTML, CSS & JavaScript Practical Assignment
 
