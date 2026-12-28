@@ -16,18 +16,29 @@ A collection of internship tasks covering MERN stack development (MongoDB, Expre
 │   ├── day4-task1/   # Interactive REST CRM Model
 │   │   ├── client/   # React UI: App, CompanyPanel, ContactForm, ContactList, useCrm hook, tests
 │   │   └── server/   # Express routes (companies, contacts), Company/Contact models, Socket.IO, tests
+│   ├── day5-task1/   # Full MERN Project Init (Library Management System)
+│   │   ├── client/   # React + Vite + Tailwind catalogue UI with error/retry states
+│   │   └── server/   # Express API, JSON logger, process guards, error handler, tests
 │   ├── day4-task2/   # Production Bundler Optimize
 │   │   ├── client/   # React Release Board, optimized Vite config, client tests
 │   │   ├── server/   # Express API (health, releases), env/CORS mapping, server tests
 │   │   ├── vercel.json
 │   │   └── render.yaml
+│   ├── day5-task2/   # Express Server Architecture (Library Management System)
+│   │   └── (routes, validation middleware, logger, process guards, tests)
 │   ├── day6-task1/   # Schemas Design Mongoose (Library Management System)
 │   │   ├── models/   # Book, Member, Loan schemas with validation + virtuals
 │   │   ├── middleware/ # Raw JSON type validation + global error handler
 │   │   ├── routes/   # books, members, loans REST routes
 │   │   └── test/     # 8 tests on mongodb-memory-server
-│   └── day6-task2/   # React Dashboard Modular Views (Library Management System)
-│       └── src/      # App, 9 modular components, validation utils, seed data, tests
+│   ├── day6-task2/   # React Dashboard Modular Views (Library Management System)
+│   │   └── src/      # App, 9 modular components, validation utils, seed data, tests
+│   ├── day7-task1/   # JWT Auth Middleware Guard (Library Management System)
+│   │   ├── client/   # AuthContext, auth screens, protected catalogue, tests
+│   │   └── server/   # JWT cookie auth API, role guards, config module, tests
+│   └── day7-task2/   # Context State & Hook Sync (Library Management System)
+│       ├── client/   # LibraryContext, resource/debounce hooks, dashboard panels, tests
+│       └── server/   # Express API with env-driven policy, store, validation, tests
 └── Class Task/
     └── HTML-CSS-JS Practical/
         ├── q1-basic-webpage/
@@ -52,6 +63,10 @@ A collection of internship tasks covering MERN stack development (MongoDB, Expre
 | **Day 4 - Task 2** | Production Bundler Optimize | Deploy-ready Release Board: Vite production build with `react-vendor` / `http-vendor` chunk splitting, sourcemaps off, Vercel (`vercel.json`) + Render (`render.yaml`) configs, mapped env variables (`VITE_API_URL`, `PORT`, `NODE_ENV`, `CLIENT_ORIGIN`), tests |
 | **Day 6 - Task 1** | Schemas Design Mongoose (Library) | Mongoose `Book`, `Member`, `Loan` collections with validation, references and virtuals (`isAvailable`, `availabilityLabel`, `initials`, `membershipLabel`, `isReturned`, `isOverdue`, `overdueDays`, `fine`, `status`), Express REST API, edge-case tests for empty / very large / wrong-type input |
 | **Day 6 - Task 2** | React Dashboard Modular Views (Library) | "Shelfwise" library dashboard: `App` owns state and passes it down to 9 functional components (Sidebar, Topbar, StatCards, BookTable, BookForm, MemberGrid, LoanForm, LoanList, ErrorBoundary), Tailwind CSS, catalogue/members/circulation views, input validation, edge-case tests |
+| **Day 5 - Task 1** | Full MERN Project Init (Library) | Sibling `client/` (React + Vite + Tailwind) and `server/` (Express) with `concurrently`, Vite `/api` proxy, seeded catalogue + search, structured JSON logger, process guards, global error handler, server + client tests |
+| **Day 5 - Task 2** | Express Server Architecture (Library) | Server-only Express API: CRUD routes with search/category filters, layered validation middleware, normalized ISBN + duplicate `409`, structured JSON logging, no-crash process guards, `400`/`413`/`404`/`500` error mapping, tests |
+| **Day 7 - Task 1** | JWT Auth Middleware Guard (Library) | JWT sessions in httpOnly cookies, bcrypt hashing, `auth` + `requireRole` middleware guards, React `AuthContext` session restore, reader vs librarian permissions, all settings in env config (`JWT_SECRET`, `COOKIE_*`, `BCRYPT_ROUNDS`), server + client tests |
+| **Day 7 - Task 2** | Context State & Hook Sync (Library) | `LibraryContext` shares synced state; `useLibraryResource` hook (Axios + `useEffect`) with loaders, abort/stale-response guards, retry; debounced search, per-panel error recovery, env-driven policy on both sides (`BORROW_DAYS`, `FINE_PER_DAY`, `VITE_SEARCH_DEBOUNCE_MS`), server + client tests |
 
 ### Task Descriptions
 
@@ -204,6 +219,84 @@ A collection of internship tasks covering MERN stack development (MongoDB, Expre
   - Automated tests: 9 Vitest + Testing Library tests covering stats, search, empty/over-long/wrong-type input, add/duplicate book, members, loan/return flow, validation utilities and ErrorBoundary recovery
   - README with design choices, component structure, run/test steps and edge-case list
 
+#### Day 5 - Task 1: Full MERN Project Init — Library Management System
+
+- **Level:** 5
+- **Folder:** `portal task/day5-task1`
+- **About:** Create sibling `client/` and `server/` projects for a Library Management System, configure `concurrently`, and wire baseline environmental proxies. New today: handle errors without crashing and log what went wrong. Keep doing: README, input checks, tests, design choices explanation.
+- **Design choices:**
+  - A tiny injectable JSON logger instead of a logging library: greppable single-line entries, testable without console patching
+  - Centralised logging in the global error handler so every failure (bad JSON, 404, validation, 500) leaves a structured trace with method/path/status
+  - Process guards log `uncaughtException`/`unhandledRejection` and keep the server responding; guards return a cleanup function so tests can detach them
+  - Validation lives in middleware, rejecting wrong types explicitly instead of relying on coercion; an injected in-memory store lets a Mongoose store replace it later without route changes
+  - Client treats any API failure as recoverable (banner + Retry), so an offline API never blanks the page
+- **Implemented:**
+  - Sibling `client/` (React + Vite + Tailwind) and `server/` (Express), root `npm run dev` via `concurrently`, `install:all` script
+  - Vite proxies `/api` to `VITE_API_PROXY`; library endpoints: health, seeded catalogue, `?search=`, single book, add book
+  - Input checks: title/author lengths, whole-number copies 0–500, category enum, clear `400` messages for empty/wrong-type/very large input, `413` over `20kb`
+  - UI: status pill, stat cards, search validation, add-book form, category badges, loading/error/empty states
+  - Automated tests: 7 server tests (including error-handler and process-guard tests) and 5 client tests
+  - README with design choices, structure, API/env tables, run/test steps
+
+#### Day 5 - Task 2: Express Server Architecture — Library Management System
+
+- **Level:** 5
+- **Folder:** `portal task/day5-task2`
+- **About:** Craft Express.js core routes, validation middleware, and global server-side error handlers for a Library Management System. New today: handle errors without crashing and log what went wrong. Keep doing: README, input checks, tests, design choices explanation.
+- **Design choices:**
+  - Layered validation middleware shared by create and update keeps route handlers small and messages consistent; errors flow to one central handler via `next()`
+  - Global error handler maps malformed JSON (`400`), oversized bodies (`413`), unknown routes (`404`) and unexpected throws (`500` with details only in logs)
+  - `20kb` JSON limit rejects oversized payloads before validation runs
+  - In-memory injected store keeps the task about architecture; a Mongoose layer can replace it without touching routes
+  - ISBN normalization (strip hyphens/spaces) makes `978-0-13-475759-9` and `9780134757599` the same book, preventing duplicates
+- **Implemented:**
+  - Core routes: health, list with `search`/`category` filters, get, create, `PATCH` partial update, delete under `/api/books`
+  - `validateCreateBook`/`validateUpdateBook` middleware: required fields, types, lengths, ISBN format, numeric ranges, category enum
+  - Business checks: duplicate ISBN `409`, invalid numeric id `400`, empty patch `400 No valid fields to update`
+  - Structured JSON logger with `LOG_LEVEL`; no-crash process guards with cleanup functions
+  - Automated tests: 5 server tests covering CRUD flow, validation edge cases, duplicate `409`, malformed JSON, 404 and a route exception returning a clean `500`
+  - README with design choices, structure, API/validation tables, run/test steps
+
+#### Day 7 - Task 1: JWT Auth Middleware Guard — Library Management System
+
+- **Level:** 7
+- **Folder:** `portal task/day7-task1`
+- **About:** Store user session state in React Context and protect Express API routes via JWT cookie headers. New today: move settings out of code into config files or environment variables. Keep doing: README, input checks, tests, design choices, error handling, edge-case tests.
+- **Design choices:**
+  - httpOnly cookies instead of localStorage JWTs: JavaScript cannot read the cookie, removing the most common XSS token-theft path; the browser attaches it to `/api` automatically via the Vite proxy
+  - `sameSite=lax` blocks cross-site POSTs from carrying the cookie (basic CSRF protection); `secure` is driven by `NODE_ENV` through config
+  - `config.js` with `loadConfig(env)` centralises parsing, defaults and production validation (`JWT_SECRET` must be ≥16 chars in production); tests call it directly without mutating global env
+  - `role` is signed into the JWT so `requireRole` can reject unauthorized mutations without a DB lookup; `/auth/me` still loads the fresh user document
+  - `select: false` + `toJSON` transform guarantee password hashes are never returned; login opts in with `.select('+password')` only for comparison
+  - Client validation mirrors the server's messages for immediate feedback while the server stays authoritative
+- **Implemented:**
+  - Auth API: register (bcrypt with `BCRYPT_ROUNDS`), login, logout (clears cookie with matching options), protected `/auth/me`
+  - `auth` middleware (missing `401 Not authenticated`, malformed/expired `401 Invalid or expired token`) and `requireRole('librarian')` (`403`)
+  - Protected `/api/books`: any session can list/search; librarian-only create/delete with populated `addedBy`
+  - React `AuthContext` restores the session via `/auth/me` (`user`, `checking`, `login`, `register`, `logout`); session loader, split auth screen, dashboard with user chip/role pill/sign-out; readers get read-only views
+  - Env/config: server `JWT_SECRET`, `JWT_EXPIRES_IN`, `COOKIE_NAME`, `COOKIE_MAX_AGE_MS`, `BCRYPT_ROUNDS`, `LOG_LEVEL`, `MONGODB_URI`; client `VITE_API_BASE`, `VITE_API_PROXY`, `VITE_APP_NAME`
+  - Automated tests: 8 server integration tests (`mongodb-memory-server`) + 7 client tests
+  - README with design choices, structure, API/env tables, run/test steps
+
+#### Day 7 - Task 2: Context State & Hook Sync — Library Management System
+
+- **Level:** 7
+- **Folder:** `portal task/day7-task2`
+- **About:** Connect frontend hooks (`useEffect`/Axios) to proxy calls with clean loaders and errors. New today: move settings out of code into config files or environment variables. Keep doing: README, input checks, tests, design choices, error handling, edge-case tests.
+- **Design choices:**
+  - Context replaces Day 6's prop drilling because four panels need the same data and mutations must refresh several views at once
+  - One generic `useLibraryResource` hook centralises loader/error/retry/cancellation logic; each list only supplies a `useCallback` fetcher whose dependency array drives when the effect re-runs
+  - `AbortController` + request-id guards prevent the classic hook race where a slow older response overwrites a newer one during fast filter changes
+  - `useDebouncedValue` delays search queries (`VITE_SEARCH_DEBOUNCE_MS`); a "Syncing..." chip shows while stale rows stay visible instead of flashing a spinner
+  - Separate `loaded` flag keeps first-load spinners distinct from background refreshes so lists never flash empty
+  - Server policy (`BORROW_DAYS`, `FINE_PER_DAY`, `MAX_COPIES`) lives in env, is published via `/api/health` and shown in the header pill — the client never hardcodes a duplicate
+- **Implemented:**
+  - `LibraryContext` + `useLibraryResource` + `useDebouncedValue`: synced health/members/books/loans, actions that validate, call the API, then resync affected hooks
+  - Express API with env-driven config: health (policy), books search/category + create with duplicate `409`, members, loans with status filter and decorated `status`/`overdueDays`/`fine`, return with availability restore; inactive member/no copies/duplicate open loan conflicts as `409`
+  - UI: API policy pill, stat cards, debounced catalogue search with Syncing chip, Clear-filters/no-match/empty states, issue-loan form (available books + active members only), loans panel with status tabs and Return buttons, per-panel error banners with Retry, ErrorBoundary
+  - Automated tests: 6 server tests + 10 client tests
+  - README with design choices, structure, API/env tables, edge cases, run/test steps
+
 ### Screenshots
 
 | Task | Screenshot |
@@ -218,6 +311,10 @@ A collection of internship tasks covering MERN stack development (MongoDB, Expre
 | Day 4 - Task 2 | <img src="portal%20task/day4-task2/screenshot.png" width="420" alt="Day 4 Task 2 screenshot" /> |
 | Day 6 - Task 1 | <img src="portal%20task/day6-task1/screenshot.png" width="420" alt="Day 6 Task 1 screenshot" /> |
 | Day 6 - Task 2 | <img src="portal%20task/day6-task2/screenshot.png" width="420" alt="Day 6 Task 2 screenshot" /> |
+| Day 5 - Task 1 | <img src="portal%20task/day5-task1/screenshot.png" width="420" alt="Day 5 Task 1 screenshot" /> |
+| Day 5 - Task 2 | <img src="portal%20task/day5-task2/screenshot.png" width="420" alt="Day 5 Task 2 screenshot" /> |
+| Day 7 - Task 1 | <img src="portal%20task/day7-task1/screenshot.png" width="420" alt="Day 7 Task 1 screenshot" /> |
+| Day 7 - Task 2 | <img src="portal%20task/day7-task2/screenshot.png" width="420" alt="Day 7 Task 2 screenshot" /> |
 
 ### Tech Stack
 
@@ -228,19 +325,20 @@ A collection of internship tasks covering MERN stack development (MongoDB, Expre
 ### Prerequisites
 
 - Node.js 20+ and npm
-- MongoDB running locally for `day2-task1`, `day3-task1`, `day4-task1`, and `day6-task1` (or provide a `MONGODB_URI`)
+- MongoDB running locally for `day2-task1`, `day3-task1`, `day4-task1`, `day6-task1`, and `day7-task1` (or provide a `MONGODB_URI`)
 
 ### Run a Portal Task
 
 Each task folder contains its own `README.md`. From the repository root:
 
 ```bash
-# Full-stack tasks (Day 1 Task 1, Day 3 Task 1, Day 3 Task 2, Day 4 Task 1, Day 4 Task 2)
+# Full-stack tasks (Day 1 Task 1, Day 3 Task 1, Day 3 Task 2, Day 4 Task 1, Day 4 Task 2,
+#                  Day 5 Task 1, Day 7 Task 1, Day 7 Task 2)
 cd "portal task/day3-task1"
 npm run install:all
 npm run dev
 
-# Single-project tasks (Day 1 Task 2, Day 2 Task 1, Day 2 Task 2, Day 6 Task 1, Day 6 Task 2)
+# Single-project tasks (Day 1 Task 2, Day 2 Task 1, Day 2 Task 2, Day 5 Task 2, Day 6 Task 1, Day 6 Task 2)
 cd "portal task/day2-task2"
 npm install
 npm run dev
@@ -287,9 +385,21 @@ npm test
 
 cd "portal task/day6-task2"
 npm test
+
+cd "portal task/day5-task1"
+npm test
+
+cd "portal task/day5-task2"
+npm test
+
+cd "portal task/day7-task1"
+npm test
+
+cd "portal task/day7-task2"
+npm test
 ```
 
-`day3-task1`, `day4-task1`, and `day6-task1` server tests use `mongodb-memory-server`, so a local MongoDB is not required for testing (the first run downloads and caches a MongoDB binary). `day4-task2`, `day6-task2` tests run without a database.
+`day3-task1`, `day4-task1`, `day6-task1`, and `day7-task1` server tests use `mongodb-memory-server`, so a local MongoDB is not required for testing (the first run downloads and caches a MongoDB binary). `day4-task2`, `day5-task2`, `day6-task2`, and `day7-task2` tests run without a database.
 
 ## HTML, CSS & JavaScript Practical Assignment
 
