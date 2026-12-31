@@ -393,6 +393,64 @@ A collection of internship tasks covering MERN stack development (MongoDB, Expre
   - Node built-in tests cover config, happy path, validation, conflict/capacity, invalid ids, status transitions, and 404
 - **Tests:** `npm test` (5 tests)
 
+#### Day 10 - Task 1: Schemas Design Mongoose ? Hospital Appointment Booking
+
+- **Level:** 10 (Intermediate)
+- **Folder:** `portal task/day10-task1`
+- **About:** Establish structured collections, validation, and virtuals in Mongoose data models. New today: make it production-ready (package/deploy so anyone can run it with one command). Keep doing: README, input checks, tests, design notes, error handling, edge-case tests, settings outside code, tests on every push, timings.
+- **Design notes:** Doctor/Patient/Appointment schemas with required-field/format validation, virtuals (`label`, `age`, `isUpcoming`), indexes (unique email, doctor+slot), env-driven config, safe JSON error handling/logging.
+- **One-command run:** `docker compose up --build`
+- **Tests:** `npm test` (4 tests, mongodb-memory-server)
+
+#### Day 10 - Task 2: React Dashboard Modular Views ? Hospital Appointment Booking
+
+- **Level:** 10 (Intermediate)
+- **Folder:** `portal task/day10-task2`
+- **About:** Draft a modular UI passing state down through functional components with Tailwind styling. New today: make it production-ready (one command). Keep doing: README, input checks, tests, design notes, error handling, edge-case tests, settings outside code, tests on every push, timings.
+- **Design notes:** `App` owns state; modular `StatsCards`/`DoctorList`/`AppointmentForm`/`AppointmentList` components receive props/callbacks; validated API + env config; Docker serves built client + API.
+- **One-command run:** `docker compose up --build`
+- **Tests:** server 4 + client 3
+
+#### Day 11 - Task 1: JWT Auth Middleware Guard ? Hospital Appointment Booking
+
+- **Level:** 11 (Intermediate)
+- **Folder:** `portal task/day11-task1`
+- **About:** Store user session state in React Context and protect Express API routes via JWT cookie headers. New today: security check (secrets, unsafe input, open permissions). Keep doing: README, input checks, tests, design notes, error handling, edge-case tests, settings outside code, tests on every push, timings, one-command run.
+- **Design notes:** bcrypt + JWT httpOnly cookie auth, `AuthContext` session restore, protected appointment routes, rate-limited auth, env-configured secrets/CORS.
+- **Security check:** no secrets in code, validated input, restricted CORS, server-assigned role, safe errors, body/rate limits.
+- **One-command run:** `docker compose up --build`
+- **Tests:** server 3 + client 1
+
+#### Day 11 - Task 2: Context State & Hook Sync ? Hospital Appointment Booking
+
+- **Level:** 11 (Intermediate)
+- **Folder:** `portal task/day11-task2`
+- **About:** Connect frontend hooks (useEffect/Axios) to proxy calls, handling clean loaders and errors. New today: security check. Keep doing: README, input checks, tests, design notes, error handling, edge-case tests, settings outside code, tests on every push, timings, one-command run.
+- **Design notes:** `useAppointments` hook syncs filters to API with loading/error/retry states; validated server inputs; helmet/CORS allowlist/rate limit/body limit.
+- **Security check:** no secrets in code, input validation, safe JSON errors, hardened headers/rate limits/CORS.
+- **One-command run:** `docker compose up --build`
+- **Tests:** server 4 + client 1
+
+#### Day 12 - Task 1: Interactive REST CRM Model ? Hospital Appointment Booking
+
+- **Level:** 12 (Intermediate)
+- **Folder:** `portal task/day12-task1`
+- **About:** Combine React state and Express/Mongo queries to represent a complete relational real-time listing. New today: trade-off/limits/next-improvements report. Keep doing: README, input checks, tests, design notes, error handling, edge-case tests, settings outside code, tests on every push, timings, one-command run, security check.
+- **Design notes:** relational `Doctor`/`Appointment` (ObjectId + populate), REST CRUD/search/filter, Socket.IO `appointment:changed` refetch, Docker one-command run.
+- **Security check:** no secrets in code, validation, helmet/CORS/rate limit/body limit, safe errors.
+- **Trade-offs:** simple refetch-on-event over delta sync; demo conflict guard over distributed transactions; next: auth/pagination/audit/reminders.
+- **Tests:** server 3 + client 1
+
+#### Day 12 - Task 2: Production Bundler Optimize ? Hospital Appointment Booking
+
+- **Level:** 12 (Intermediate)
+- **Folder:** `portal task/day12-task2`
+- **About:** Deploy web client and server to platforms with proper environment variables mapping. New today: trade-off/limits/next-improvements report. Keep doing: README, input checks, tests, design notes, error handling, edge-case tests, settings outside code, tests on every push, timings, one-command run, security check.
+- **Design notes:** Vite manual vendor chunks (`react-vendor`, `http-vendor`), env mapping, compression/caching/static serve, Vercel+Render+Docker deploy configs.
+- **Security check:** no secrets in code, validation, helmet/CORS allowlist/rate limit/body limit, safe errors.
+- **Trade-offs:** explicit chunking vs framework defaults; split Vercel/Render vs single-origin Docker; next: DB/auth/CSP tuning/monitoring/E2E.
+- **Tests:** server 3 + client 1; production build verified.
+
 ### Screenshots
 
 | Task | Screenshot |
@@ -431,7 +489,7 @@ A collection of internship tasks covering MERN stack development (MongoDB, Expre
 ### Prerequisites
 
 - Node.js 20+ and npm
-- MongoDB running locally for `day2-task1`, `day3-task1`, `day4-task1`, `day6-task1`, `day7-task1`, and `day8-task1` (or provide a `MONGODB_URI`) (Day 9 tasks use an in-memory store and do not require MongoDB)
+- MongoDB running locally for `day2-task1`, `day3-task1`, `day4-task1`, `day6-task1`, `day7-task1`, and `day8-task1` (or provide a `MONGODB_URI`). Day 9/10/11/12 tasks use in-memory stores or mongodb-memory-server for tests; Docker Compose files provide Mongo where needed for one-command runs.
 
 ### Run a Portal Task
 
@@ -516,6 +574,14 @@ npm test
 cd "portal task/day9-task2"
 npm install
 npm test
+
+# Day 10-12 tasks (Hospital Appointment Booking)
+cd "portal task/day10-task1" && npm run install:all && npm test
+cd "portal task/day10-task2" && npm run install:all && npm test
+cd "portal task/day11-task1" && npm run install:all && npm test
+cd "portal task/day11-task2" && npm run install:all && npm test
+cd "portal task/day12-task1" && npm run install:all && npm test
+cd "portal task/day12-task2" && npm run install:all && npm test
 ```
 
 `day3-task1`, `day4-task1`, `day6-task1`, `day7-task1`, and `day8-task1` server tests use `mongodb-memory-server`, so a local MongoDB is not required for testing (the first run downloads and caches a MongoDB binary). `day4-task2`, `day5-task2`, `day6-task2`, `day7-task2`, `day8-task2`, `day9-task1`, and `day9-task2` tests run without a database.
