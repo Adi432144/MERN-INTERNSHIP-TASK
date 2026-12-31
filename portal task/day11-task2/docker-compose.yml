@@ -1,0 +1,11 @@
+services:
+  app:
+    build: .
+    environment:
+      PORT: 5014
+      NODE_ENV: production
+      LOG_LEVEL: info
+      APP_NAME: CareDesk Sync
+      CLIENT_ORIGIN: http://localhost:5014
+      RATE_LIMIT_MAX: 120
+    ports: ["5014:5014"]

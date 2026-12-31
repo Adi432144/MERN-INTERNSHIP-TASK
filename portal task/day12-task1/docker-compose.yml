@@ -1,0 +1,18 @@
+services:
+  mongo:
+    image: mongo:7
+    ports: ["27017:27017"]
+    volumes: [mongo_data:/data/db]
+  app:
+    build: .
+    environment:
+      PORT: 5015
+      NODE_ENV: production
+      MONGODB_URI: mongodb://mongo:27017/day12_hospital_crm
+      CLIENT_ORIGIN: http://localhost:5015
+      APP_NAME: CareDesk CRM
+      LOG_LEVEL: info
+    ports: ["5015:5015"]
+    depends_on: [mongo]
+volumes:
+  mongo_data:

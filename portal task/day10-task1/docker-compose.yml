@@ -1,0 +1,25 @@
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+  api:
+    build: ./server
+    restart: unless-stopped
+    environment:
+      PORT: 5010
+      NODE_ENV: production
+      LOG_LEVEL: info
+      JSON_LIMIT: 20kb
+      MONGODB_URI: mongodb://mongo:27017/day10_hospital
+      APP_NAME: CareDesk Schemas
+      MAX_APPOINTMENTS_PER_DOCTOR_DAY: 8
+    ports:
+      - "5010:5010"
+    depends_on:
+      - mongo
+volumes:
+  mongo_data:

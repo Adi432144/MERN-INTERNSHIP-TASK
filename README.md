@@ -51,6 +51,12 @@ A collection of internship tasks covering MERN stack development (MongoDB, Expre
 ?   ?   ??? client/   # React booking UI, Vite proxy, tests
 ?   ?   ??? server/   # Express API, validation, logger/error handler, tests
 ?   ??? day9-task2/   # Express Server Architecture (Hospital Appointment Booking)
+?   ??? day10-task1/  # Mongoose Schemas (Hospital Appointment Booking)
+?   ??? day10-task2/  # React Dashboard Modular Views (Hospital Appointment Booking)
+?   ??? day11-task1/  # JWT Auth Middleware Guard (Hospital Appointment Booking)
+?   ??? day11-task2/  # Context State & Hook Sync (Hospital Appointment Booking)
+?   ??? day12-task1/  # Interactive REST CRM Model (Hospital Appointment Booking)
+?   ??? day12-task2/  # Production Bundler Optimize (Hospital Appointment Booking)
 ?       ??? routes/   # Appointment/doctor routes
 ?       ??? middleware/ # Validation + global error handler
 ?       ??? lib/      # Logger
@@ -88,6 +94,12 @@ A collection of internship tasks covering MERN stack development (MongoDB, Expre
 | **Day 8 - Task 2** | Production Bundler Optimize (Library) | Vite production build with `react-vendor`/`http-vendor` chunk split, hashed assets, no sourcemaps; Express API with CORS allowlist + compression + env mapping; Vercel/Render configs; tests + CI on push |
 | **Day 9 - Task 1** | Full MERN Project Init (Hospital Appointment Booking) | Sibling client/server MERN init with `concurrently`, env-driven config/proxy, validated booking API, in-memory store, structured logging + safe error handling, tests, and measured timing numbers in README |
 | **Day 9 - Task 2** | Express Server Architecture (Hospital Appointment Booking) | Layered Express API with routing, validation middleware, global JSON error handler, env config, doctor/day capacity rules, status updates, edge-case tests, and measured timing numbers in README |
+| **Day 10 - Task 1** | Schemas Design Mongoose (Hospital Appointment Booking) | Mongoose Doctor/Patient/Appointment schemas with validation, virtuals, indexes, env config, tests, one-command Docker run, and timing numbers |
+| **Day 10 - Task 2** | React Dashboard Modular Views (Hospital Appointment Booking) | Modular React dashboard (state down via components) + Tailwind + validated Express API, Docker one-command run, tests, timing numbers |
+| **Day 11 - Task 1** | JWT Auth Middleware Guard (Hospital Appointment Booking) | JWT cookie auth, AuthContext session restore, protected routes, rate limiting, security check, Docker one-command run, tests, timing numbers |
+| **Day 11 - Task 2** | Context State & Hook Sync (Hospital Appointment Booking) | useEffect/Axios hook sync with loaders/errors, validated API, helmet/rate-limit/CORS hardening, security check, Docker one-command run, tests, timing numbers |
+| **Day 12 - Task 1** | Interactive REST CRM Model (Hospital Appointment Booking) | Relational Mongoose models + REST + Socket.IO real-time refetch CRM, security check, trade-off report, Docker one-command run, tests, timing numbers |
+| **Day 12 - Task 2** | Production Bundler Optimize (Hospital Appointment Booking) | Vite vendor chunk split + env-mapped deploy (Vercel/Render/Docker), compression/helmet/rate-limit, security check, trade-off report, tests, timing numbers |
 
 ### Task Descriptions
 
@@ -403,6 +415,12 @@ A collection of internship tasks covering MERN stack development (MongoDB, Expre
 | Day 8 - Task 2 | <img src="portal%20task/day8-task2/screenshot.png" width="420" alt="Day 8 Task 2 screenshot" /> |
 | Day 9 - Task 1 | <img src="portal%20task/day9-task1/screenshot.png" width="420" alt="Day 9 Task 1 screenshot" /> |
 | Day 9 - Task 2 | <img src="portal%20task/day9-task2/screenshot.png" width="420" alt="Day 9 Task 2 screenshot" /> |
+| Day 10 - Task 1 | <img src="portal%20task/day10-task1/screenshot.png" width="420" alt="Day 10 Task 1 screenshot" /> |
+| Day 10 - Task 2 | <img src="portal%20task/day10-task2/screenshot.png" width="420" alt="Day 10 Task 2 screenshot" /> |
+| Day 11 - Task 1 | <img src="portal%20task/day11-task1/screenshot.png" width="420" alt="Day 11 Task 1 screenshot" /> |
+| Day 11 - Task 2 | <img src="portal%20task/day11-task2/screenshot.png" width="420" alt="Day 11 Task 2 screenshot" /> |
+| Day 12 - Task 1 | <img src="portal%20task/day12-task1/screenshot.png" width="420" alt="Day 12 Task 1 screenshot" /> |
+| Day 12 - Task 2 | <img src="portal%20task/day12-task2/screenshot.png" width="420" alt="Day 12 Task 2 screenshot" /> |
 
 ### Tech Stack
 

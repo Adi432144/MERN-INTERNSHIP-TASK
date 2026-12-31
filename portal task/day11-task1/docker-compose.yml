@@ -1,0 +1,21 @@
+services:
+  mongo:
+    image: mongo:7
+    ports: ["27017:27017"]
+    volumes: [mongo_data:/data/db]
+  app:
+    build: .
+    environment:
+      PORT: 5013
+      NODE_ENV: production
+      MONGODB_URI: mongodb://mongo:27017/day11_hospital_auth
+      JWT_SECRET: change-this-in-real-deploy
+      JWT_EXPIRES_IN: 1h
+      CLIENT_ORIGIN: http://localhost:5013
+      COOKIE_SECURE: "false"
+      LOG_LEVEL: info
+      APP_NAME: CareDesk Auth
+    ports: ["5013:5013"]
+    depends_on: [mongo]
+volumes:
+  mongo_data:

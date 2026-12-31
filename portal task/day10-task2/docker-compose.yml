@@ -1,0 +1,12 @@
+services:
+  app:
+    build: .
+    environment:
+      PORT: 5012
+      NODE_ENV: production
+      LOG_LEVEL: info
+      JSON_LIMIT: 20kb
+      APP_NAME: CareDesk Dashboard
+      CLIENT_ORIGIN: http://localhost:5012
+    ports:
+      - "5012:5012"

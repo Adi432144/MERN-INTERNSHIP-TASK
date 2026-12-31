@@ -1,0 +1,8 @@
+export const notFound=(req,res,next)=>next(Object.assign(new Error('Route not found'),{status:404}));
+export function createErrorHandler(logger){ return (err,req,res,next)=>{ if(res.headersSent) return next(err); let status=err.status||err.statusCode||500; let message=err.message||'Internal server error';
+ if(err.name==='ValidationError'){status=400; message=Object.values(err.errors).map(e=>e.message)[0]||'Validation failed'}
+ else if(err.name==='CastError'){status=400; message='Invalid id format'}
+ else if(err.code===11000){status=409; message='Duplicate value'}
+ else if(err.type==='entity.parse.failed'){status=400; message='Invalid JSON body'}
+ else if(status>=500){message='Internal server error'}
+ const meta={method:req.method,path:req.originalUrl,status,reason:err.message}; if(status>=500) logger.error('Request failed',{...meta,stack:err.stack}); else logger.warn('Request rejected',meta); res.status(status).json({error:message}); }; }
